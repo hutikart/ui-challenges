@@ -1,0 +1,25 @@
+<form id="loginForm">
+    <input type="email" id="email" placeholder="Email"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button type="submit">Login</button>
+    <p id="error"></p>
+  </form>
+  
+  <script>
+  const form = document.getElementById("loginForm");
+  const error = document.getElementById("error");
+  
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    const pass = document.getElementById("password").value;
+    if (!email.includes("@")) {
+      error.textContent = "Invalid email!";
+    } else if (pass.length < 6) {
+      error.textContent = "Password must be at least 6 characters.";
+    } else {
+      error.textContent = "Success!";
+    }
+  });
+  </script>
+  

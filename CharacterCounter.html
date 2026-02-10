@@ -1,0 +1,11 @@
+<textarea id="text" maxlength="100"></textarea>
+<p id="counter">0 / 100</p>
+
+<script>
+const text = document.getElementById("text");
+const counter = document.getElementById("counter");
+
+text.addEventListener("input", () => {
+  counter.textContent = `${text.value.length} / 100`;
+});
+</script>

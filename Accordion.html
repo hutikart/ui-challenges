@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Accordion</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 2rem auto; }
+    .accordion-item { border: 1px solid #ccc; margin-bottom: 8px; border-radius: 6px; }
+    .accordion-header { padding: 1rem; cursor: pointer; background: #f0f0f0; }
+    .accordion-content { display: none; padding: 1rem; background: #fff; }
+    .accordion-header.active { background: #007BFF; color: white; }
+  </style>
+</head>
+<body>
+  <h2>Accordion Example</h2>
+  <div class="accordion-item">
+    <div class="accordion-header">Section 1</div>
+    <div class="accordion-content">Content for section 1.</div>
+  </div>
+  <div class="accordion-item">
+    <div class="accordion-header">Section 2</div>
+    <div class="accordion-content">Content for section 2.</div>
+  </div>
+  <div class="accordion-item">
+    <div class="accordion-header">Section 3</div>
+    <div class="accordion-content">Content for section 3.</div>
+  </div>
+  <script>
+    const headers = document.querySelectorAll(".accordion-header");
+    headers.forEach(h => {
+      h.addEventListener("click", () => {
+        headers.forEach(x => {
+          x.classList.remove("active");
+          x.nextElementSibling.style.display = "none";
+        });
+        h.classList.add("active");
+        h.nextElementSibling.style.display = "block";
+      });
+    });
+  </script>
+</body>
+</html>

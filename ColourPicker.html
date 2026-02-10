@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Color Picker</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 2rem; }
+    #box { width: 150px; height: 150px; margin: 1rem auto; border: 3px solid #ccc; border-radius: 8px; }
+    .color-btn { margin: 0.5rem; padding: 0.75rem 1.5rem; border: none; border-radius: 6px; cursor: pointer; color: white; }
+    .red { background: red; }
+    .green { background: green; }
+    .blue { background: blue; }
+    .yellow { background: goldenrod; }
+  </style>
+</head>
+<body>
+  <h2>Color Picker</h2>
+  <div id="box"></div>
+  <button class="color-btn red" data-color="red">Red</button>
+  <button class="color-btn green" data-color="green">Green</button>
+  <button class="color-btn blue" data-color="blue">Blue</button>
+  <button class="color-btn yellow" data-color="goldenrod">Yellow</button>
+  <script>
+    const box = document.getElementById("box");
+    document.querySelectorAll(".color-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        box.style.background = btn.dataset.color;
+      });
+    });
+  </script>
+</body>
+</html>

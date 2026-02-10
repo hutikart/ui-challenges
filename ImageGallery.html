@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Gallery</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; }
+    #mainImg { width: 400px; height: auto; margin-bottom: 1rem; border: 3px solid #ccc; border-radius: 8px; }
+    .thumbs { display: flex; justify-content: center; gap: 10px; }
+    .thumbs img { width: 80px; height: auto; cursor: pointer; border: 2px solid transparent; border-radius: 6px; transition: 0.3s; }
+    .thumbs img:hover { border-color: #007BFF; }
+  </style>
+</head>
+<body>
+  <h2>Image Gallery</h2>
+  <img id="mainImg" src="img1.jpg" alt="Main">
+  <div class="thumbs">
+    <img src="img1.jpg" alt="Thumb1">
+    <img src="img2.jpg" alt="Thumb2">
+    <img src="img3.jpg" alt="Thumb3">
+  </div>
+  <script>
+    const mainImg = document.getElementById("mainImg");
+    document.querySelectorAll(".thumbs img").forEach(t => {
+      t.addEventListener("click", () => {
+        mainImg.src = t.src;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<input type="text" id="search" placeholder="Search fruits...">
+<ul id="list">
+  <li>Apple</li><li>Banana</li><li>Orange</li><li>Mango</li><li>Grapes</li>
+</ul>
+
+<script>
+const search = document.getElementById("search");
+const items = document.querySelectorAll("#list li");
+
+search.addEventListener("input", () => {
+  const term = search.value.toLowerCase();
+  items.forEach(li => {
+    li.style.display = li.textContent.toLowerCase().includes(term) ? "" : "none";
+  });
+});
+</script>
